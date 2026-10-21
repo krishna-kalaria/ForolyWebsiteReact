@@ -39,7 +39,7 @@ export const termsSections = [
         `Provide accurate and complete information`,
       ],
       `You are responsible for maintaining the confidentiality of your account and for all activity that occurs under your account. You must notify us immediately at support@forolytechnologies.com of any unauthorised use of your account.`,
-      `By creating an account, you confirm that you are of legal age to enter into a binding agreement in your jurisdiction. InviteApp is intended for adult users.`,
+      `You must be at least 13 years old to create an account and use InviteApp. By creating an account, you confirm that you meet this age requirement.`,
     ],
   },
   {
