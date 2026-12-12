@@ -229,7 +229,7 @@
         align-items: center;
         gap: 12px;
         padding: 10px 20px;
-        border-radius: 4px;
+        border-radius: $btn-radius;
         font-size: 20px;
         text-decoration: none;
 
@@ -254,8 +254,83 @@
     line-height: 1.8;
   }
 
-  .accordion .accordion-button {
-    font-size: 18px;
+  .accordion {
+    --bs-accordion-bg: transparent;
+    --bs-accordion-color: #{$white};
+    --bs-accordion-border-width: 0;
+    --bs-accordion-btn-focus-box-shadow: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+
+    // each question is its own separate card
+    .accordion-item {
+      overflow: hidden;
+      border: 1px solid rgba($white, 0.2);
+      border-radius: 10px;
+      background: rgba($white, 0.03);
+      color: $white;
+      transition: border-color 0.3s ease, background 0.3s ease;
+
+      &:hover,
+      &.active {
+        border-color: rgba($orange, 0.6);
+      }
+
+    }
+
+    .accordion-header {
+      margin: 0;
+      font-size: inherit;
+    }
+
+    .accordion-button {
+      padding: 18px 24px;
+      border-radius: 0;
+      background: rgba($white, 0.07);
+      box-shadow: none;
+      color: $white;
+      font-size: 18px;
+
+      &:not(.collapsed) {
+        background: rgba($orange, 0.12);
+        color: $orange;
+        box-shadow: none;
+      }
+
+      // replace the default arrow with a simple yellow chevron
+      &::after {
+        flex: none;
+        width: 10px;
+        height: 10px;
+        margin-left: auto;
+        border-right: 2px solid $orange;
+        border-bottom: 2px solid $orange;
+        background-image: none;
+        transform: rotate(45deg);
+        transition: transform 0.3s ease;
+      }
+
+      &:not(.collapsed)::after {
+        background-image: none;
+        transform: rotate(-135deg);
+      }
+    }
+
+    .accordion-collapse {
+      border: 0;
+    }
+
+    .accordion-body {
+      padding: 22px 24px;
+      border: 0;
+      background: transparent;
+      color: $white;
+    }
+  }
+
+  .faq-answer {
+    color: $white;
   }
 }
 
@@ -331,10 +406,103 @@
     }
   }
 
-  .support-mail {
+  .support-info {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .support-card {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 16px;
+    padding: 18px 20px;
+    border: 1px solid rgba($white, 0.12);
+    border-radius: 10px;
+    background: rgba($white, 0.04);
+    transition: border-color 0.3s ease;
+
+    &:hover {
+      border-color: rgba($orange, 0.6);
+    }
+
+    .support-icon {
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 46px;
+      height: 46px;
+      border: 1px solid rgba($orange, 0.4);
+      border-radius: 50%;
+      background: rgba($orange, 0.08);
+      color: $orange;
+    }
+
+    small {
+      display: block;
+      margin-bottom: 4px;
+      color: rgba($white, 0.6);
+      font-size: 13px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .support-text {
+      display: block;
+    }
+
+    a {
+      display: block;
+      word-break: break-word;
+      text-decoration: none;
+      -webkit-background-clip: border-box;
+      background-clip: border-box;
+      background-image: none;
+      -webkit-text-fill-color: $white;
+      transition: -webkit-text-fill-color 0.3s ease;
+
+      &:hover {
+        -webkit-text-fill-color: $orange;
+      }
+    }
+
+    &.support-include ul {
+      margin: 8px 0 0;
+      padding: 0;
+      list-style: none;
+
+      li {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        margin-bottom: 8px;
+        line-height: 1.6;
+
+        &:last-child {
+          margin-bottom: 0;
+        }
+
+        svg {
+          flex: none;
+          margin-top: 3px;
+          color: $orange;
+        }
+      }
+    }
+  }
+
+  .support-form {
+    padding: 30px 28px;
+    border: 1px solid rgba($white, 0.1);
+    border-radius: 14px;
+    background:
+      radial-gradient(circle at 100% 0, rgba($orange, 0.1), transparent 55%),
+      rgba($white, 0.03);
+
+    @media (max-width: 767px) {
+      padding: 24px 18px;
+    }
   }
 
   .form-note {
@@ -348,13 +516,50 @@
   }
 
   .support-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 24px;
-    margin: 40px 0 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin: 0;
+
+    @media (max-width: 991px) {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    @media (max-width: 575px) {
+      grid-template-columns: 1fr;
+    }
 
     a {
-      text-decoration: underline;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 20px;
+      border: 1px solid rgba($white, 0.12);
+      border-radius: 10px;
+      background: rgba($white, 0.04);
+      text-decoration: none;
+      -webkit-background-clip: border-box;
+      background-clip: border-box;
+      background-image: none;
+      -webkit-text-fill-color: $white;
+      transition: background 0.3s ease, border-color 0.3s ease, -webkit-text-fill-color 0.3s ease;
+
+      span {
+        color: $orange;
+        -webkit-text-fill-color: $orange;
+        transition: transform 0.3s ease, -webkit-text-fill-color 0.3s ease;
+      }
+
+      &:hover {
+        border-color: $orange;
+        background-color: $orange;
+        -webkit-text-fill-color: $black;
+
+        span {
+          -webkit-text-fill-color: $black;
+          transform: translateX(5px);
+        }
+      }
     }
   }
 }
@@ -375,7 +580,7 @@
 
   .btn {
     padding: 10px 18px;
-    border-radius: 4px;
+    border-radius: $btn-radius;
     cursor: pointer;
   }
 }

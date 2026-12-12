@@ -1,4 +1,5 @@
 import ServiceDetail from '../components/ServiceDetail'
+import { webDesign } from '../data/services'
 import image from '../assets/ui-ux.webp'
 
 const paragraphs = [
@@ -8,7 +9,9 @@ const paragraphs = [
 ]
 
 function WebDesign() {
-  return <ServiceDetail title="Web Design" image={image} imageAlt="UI UX" paragraphs={paragraphs} />
+  return <ServiceDetail title="Web Design" image={image} imageAlt="UI UX" paragraphs={paragraphs}
+      {...webDesign}
+      href="/services/web-design" />
 }
 
 export default WebDesign

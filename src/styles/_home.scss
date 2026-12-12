@@ -268,7 +268,7 @@
       gap: 12px;
       margin: 0;
       padding: 10px 20px;
-      border-radius: 4px;
+      border-radius: $btn-radius;
       font-size: 20px;
       text-decoration: none;
 
@@ -295,8 +295,50 @@
     }
 
     .about {
+      position: relative;
+      overflow: hidden;
       min-height: 220px;
-      padding: 20px 22px;
+      padding: 32px 30px 28px;
+      border: 1px solid rgba($white, 0.1);
+      border-radius: 14px;
+      background: linear-gradient(160deg, rgba($white, 0.07) 0%, rgba($white, 0.015) 60%);
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+
+      // thin accent line along the top edge
+      &::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 30px;
+        width: 56px;
+        height: 3px;
+        border-radius: 0 0 3px 3px;
+        background: $orange;
+        transition: width 0.3s ease;
+      }
+
+      // soft glow in the corner
+      &::after {
+        content: "";
+        position: absolute;
+        top: -70px;
+        right: -70px;
+        width: 180px;
+        height: 180px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba($orange, 0.14), transparent 70%);
+        pointer-events: none;
+      }
+
+      &:hover {
+        transform: translateY(-4px);
+        border-color: rgba($orange, 0.45);
+        box-shadow: 0 14px 34px rgba($orange, 0.08);
+
+        &::before {
+          width: 100px;
+        }
+      }
 
       &.mission-wrap {
         margin-bottom: 0;
@@ -305,19 +347,50 @@
       h3 {
         display: flex;
         align-items: center;
-        margin: 0 0 24px;
+        margin: 0 0 18px;
+        padding: 0;
+        border: 0;
+        font-size: 22px;
         font-weight: 400;
+        letter-spacing: 1px;
 
         img {
-          width: 26px;
-          height: 26px;
-          margin-right: 10px;
+          box-sizing: content-box;
+          width: 24px;
+          height: 24px;
+          margin-right: 14px;
+          padding: 10px;
+          border: 1px solid rgba($orange, 0.4);
+          border-radius: 50%;
+          background: rgba($orange, 0.08);
         }
       }
 
       p {
-        margin: 0;
+        margin: 0 0 14px;
+        color: rgba($white, 0.8);
         line-height: 1.8;
+
+        &:first-of-type {
+          color: $white;
+        }
+      }
+
+      ul {
+        margin: 18px 0 0;
+        padding: 16px 0 0 20px;
+        border-top: 1px solid rgba($white, 0.1);
+        list-style: disc;
+
+        li {
+          margin-bottom: 8px;
+          color: rgba($white, 0.8);
+          line-height: 1.7;
+
+          &::marker {
+            color: $orange;
+          }
+        }
       }
     }
   }
@@ -326,63 +399,128 @@
 .services {
   padding: 20px 0 60px;
 
-  .accordion {
-    --bs-accordion-color: #{$white};
-    --bs-accordion-bg: transparent;
-    --bs-accordion-border-color: #{$black};
-    --bs-accordion-border-radius: 4px;
-    --bs-accordion-inner-border-radius: 4px;
-    --bs-accordion-btn-padding-y: 20px;
-    --bs-accordion-btn-padding-x: 30px;
-    --bs-accordion-btn-focus-box-shadow: none;
-    --bs-accordion-active-bg: #{$orange};
-    --bs-accordion-active-color: #{$black};
-    --bs-accordion-btn-bg: #{$orange};
-    --bs-accordion-btn-color: #{$black};
+  .service-rows {
+    border-top: 1px solid rgba($white, 0.15);
+  }
 
-    .accordion-header {
-      margin: 0;
-      font-size: inherit;
+  .service-row {
+    // undo the global gradient-text link style so the row can have a real background
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    -webkit-text-fill-color: currentColor;
+    background-image: none;
+    background-size: auto;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr 56px;
+    align-items: center;
+    gap: 24px;
+    padding: 30px 24px;
+    border-bottom: 1px solid rgba($white, 0.15);
+    color: $white;
+    text-decoration: none;
+    transition: background 0.3s ease, color 0.3s ease;
+
+    @media (max-width: 991px) {
+      grid-template-columns: 1fr 48px;
+      gap: 16px 18px;
+      padding: 24px 16px;
+
+      .service-tags {
+        grid-column: 1 / 2;
+        grid-row: 2;
+      }
     }
 
-    .accordion-button {
-      font-size: 18px;
+    @media (max-width: 575px) {
+      grid-template-columns: 1fr 44px;
+    }
 
-      &:not(.collapsed) {
-        background-color: $orange;
+    .service-main {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .service-icon {
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      background: rgba($orange, 0.1);
+      color: $orange;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    h3 {
+      margin: 0 0 6px;
+      color: inherit;
+      font-size: 22px;
+      font-weight: 400;
+      letter-spacing: 1px;
+    }
+
+    p {
+      margin: 0;
+      line-height: 1.6;
+      color: rgba($white, 0.7);
+      transition: color 0.3s ease;
+    }
+
+    .service-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+
+      li {
+        padding: 3px 12px;
+        border: 1px solid rgba($white, 0.2);
+        border-radius: 20px;
+        font-size: 14px;
+        transition: border-color 0.3s ease;
+      }
+    }
+
+    .service-arrow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      border: 1px solid rgba($white, 0.3);
+      border-radius: 50%;
+      font-size: 22px;
+      transition: transform 0.3s ease, background 0.3s ease, border-color 0.3s ease;
+    }
+
+    &:hover {
+      background-color: $orange;
+      color: $black;
+
+      p {
         color: $black;
       }
 
-      &::after {
-        background-image: url("../assets/arrow.png");
-        background-size: contain;
+      .service-icon {
+        background: $black;
+        color: $orange;
+      }
+
+      .service-tags li {
+        border-color: rgba($black, 0.4);
+      }
+
+      .service-arrow {
+        transform: rotate(-45deg);
+        border-color: $black;
+        background: $black;
+        color: $orange;
       }
     }
-
-    .accordion-body {
-      padding: 30px;
-      color: $white;
-      background: $black;
-    }
-  }
-
-  .service-list {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 4px 20px;
-    margin: 0 0 30px;
-    padding: 0;
-    font-size: 16px;
-
-    @media (max-width: 767px) {
-      grid-template-columns: repeat(2, 1fr);
-      font-size: 16px;
-    }
-  }
-
-  .read-more {
-    font-style: italic;
-    font-size: 18px;
-    text-decoration: underline;
   }
 }

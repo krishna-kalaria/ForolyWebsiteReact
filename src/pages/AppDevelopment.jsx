@@ -1,4 +1,5 @@
 import ServiceDetail from '../components/ServiceDetail'
+import { appDevelopment } from '../data/services'
 import image from '../assets/app.webp'
 
 const paragraphs = [
@@ -14,6 +15,8 @@ function AppDevelopment() {
       image={image}
       imageAlt="App development"
       paragraphs={paragraphs}
+      {...appDevelopment}
+      href="/services/app-development"
     />
   )
 }

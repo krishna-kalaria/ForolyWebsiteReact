@@ -58,9 +58,9 @@ function Contact() {
     <div className="contact-page">
       <PageBanner title="Contact US" />
       <section className="container page-content">
-        <h2 className="section-title">Get in Touch</h2>
+        <h2 className="section-title" data-anim="left">Get in Touch</h2>
         <div className="contact-layout">
-          <form className="contact-form" onSubmit={onSubmit} noValidate>
+          <form className="contact-form" data-anim="left" onSubmit={onSubmit} noValidate>
             <label htmlFor="name">Full Name*</label>
             <input id="name" name="name" className={errors.name ? 'invalid' : undefined} aria-invalid={!!errors.name} type="text" placeholder="Enter your full name" value={values.name} onChange={onChange} />
 
@@ -90,24 +90,39 @@ function Contact() {
             )}
           </form>
 
-          <aside className="contact-wrap">
-            <div className="contact-block">
-              <h5>Email:</h5>
-              <span><MailIcon /><a href="mailto:forolytechnologies@gmail.com">forolytechnologies@gmail.com</a></span>
+          <aside className="contact-wrap" data-anim="right">
+            <h3 className="contact-wrap-title">Contact Details</h3>
+            <p className="contact-wrap-sub">Reach out to us directly. We usually reply soon.</p>
+
+            <div className="contact-card">
+              <span className="contact-icon"><MailIcon /></span>
+              <div>
+                <small>Email</small>
+                <a href="mailto:forolytechnologies@gmail.com">forolytechnologies@gmail.com</a>
+              </div>
             </div>
-            <div className="contact-block">
-              <h5>Website:</h5>
-              <span><GlobeIcon /><a href="https://forolytechnologies.com">forolytechnologies.com</a></span>
-              <span><GlobeIcon /><a href="https://foroly.in">foroly.in</a></span>
+
+            <div className="contact-card">
+              <span className="contact-icon"><PhoneIcon /></span>
+              <div>
+                <small>Phone</small>
+                <a href="tel:+919408074713">+91 9408074713</a>
+              </div>
             </div>
-            <div className="contact-block">
-              <h5>Phone:</h5>
-              <span><PhoneIcon /><a href="tel:+919408074713">+91 9408074713</a></span>
+
+            <div className="contact-card">
+              <span className="contact-icon"><GlobeIcon /></span>
+              <div>
+                <small>Website</small>
+                <a href="https://forolytechnologies.com">forolytechnologies.com</a>
+                <a href="https://foroly.in">foroly.in</a>
+              </div>
             </div>
-            <div className="contact-block">
-              <h5>Social Links:</h5>
-              <div className="social-media-wrap">
-                <ul>
+
+            <div className="contact-card contact-follow">
+              <div>
+                <small>Follow us</small>
+                <ul className="contact-social">
                   <li>
                     <a href={socialLinks.facebook} target="_blank" rel="noreferrer" aria-label="Facebook"><FaFacebookF /></a>
                   </li>

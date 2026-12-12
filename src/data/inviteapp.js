@@ -2,11 +2,10 @@ export const SITE_URL = 'https://forolytechnologies.com'
 export const SUPPORT_EMAIL = 'support@forolytechnologies.com'
 export const LAST_UPDATED = 'October 7, 2026'
 
-// Set these to the real store URLs when the app is live.
-// While null, the store buttons show "Coming soon".
+// Store URLs. If a value is set to null, its button shows "Coming soon".
 export const storeLinks = {
-  ios: null,
-  android: null,
+  ios: 'https://apps.apple.com/in/app/inviteapp-digital-invitation/id6820596914',
+  android: 'https://play.google.com/store/apps/details?id=com.forolytechnologies.inviteapp',
 }
 
 export const steps = [
@@ -16,15 +15,23 @@ export const steps = [
   },
   {
     title: "Tap where the guest's name goes",
-    text: 'Tap on the invitation to place the name, then fine-tune its size, colour and position.',
+    text: 'A sample name appears on your invitation with a hand icon, so you can tap and set the name position easily. Then fine-tune its size, colour and position.',
+  },
+  {
+    title: 'Choose how many people to invite',
+    text: 'For each household pick Only one, Both or Whole family, so the invitation says exactly who is invited. You can also tap any guest on the guest list page to change their option.',
+  },
+  {
+    title: 'Choose the language',
+    text: 'Pick the language for the printed names. The app itself is also available in all the same languages.',
   },
   {
     title: 'Add your guest list',
     text: 'Type the names, upload a .csv, .xlsx or .txt file, or take or choose a photo of a guest list, even a handwritten one, and the app reads the names.',
   },
   {
-    title: 'Choose the print language',
-    text: 'Pick the language for the names and check a live preview before you generate.',
+    title: 'Preview before you generate',
+    text: 'Open the preview page to see exactly how the final invitation will look before anything is generated. You can still change the name position, text width, colour, font size and font weight right there on the preview page.',
   },
   {
     title: 'Generate and share',
@@ -35,6 +42,9 @@ export const steps = [
 export const features = [
   { title: '13 languages and scripts', text: 'Print guest names in English and 12 Indian languages and scripts.' },
   { title: 'Guest lists from photos', text: 'Take or choose a photo of a guest list, including handwriting, and the app reads the names.' },
+  { title: 'App in your language', text: 'Use the app itself in any of the 13 supported languages, the same ones available for printing.' },
+  { title: 'Easy name placement', text: 'A sample name with a hand icon shows on your PDF, so setting the name position is quick and simple.' },
+  { title: 'Flexible invite options', text: 'Invite only one, both or the whole family from a household, and change it for any guest at any time.' },
   { title: 'Duplicate detection', text: 'Repeated names in your guest list are detected for you.' },
   { title: 'Unlimited guests', text: 'Add as many guests as you need in every generation.' },
   { title: 'Download again for 30 days', text: 'Past generations can be downloaded again from your profile for 30 days.' },

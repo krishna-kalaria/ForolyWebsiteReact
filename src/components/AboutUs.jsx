@@ -16,6 +16,16 @@ function AboutUs() {
               Provide digital solutions which have user friendly UI and
               functionality which helps in customer's business growth.
             </p>
+            <p>
+              We design and build websites and mobile apps that look great,
+              are simple to use, and help businesses in India and worldwide
+              reach more customers.
+            </p>
+            <ul>
+              <li>Clean, attractive and easy-to-use interfaces</li>
+              <li>Functionality built around your business goals</li>
+              <li>Honest work, delivered on time</li>
+            </ul>
           </div>
           <div className="about">
             <h3>
@@ -26,6 +36,16 @@ function AboutUs() {
               Understand customer needs and requirements and provide good and
               secure IT solutions/services with customer satisfaction.
             </p>
+            <p>
+              We want to become one of India's top web design and mobile app
+              development companies, by being the best in everything we do,
+              for our clients and for ourselves.
+            </p>
+            <ul>
+              <li>Listen first, then build what you actually need</li>
+              <li>Secure and reliable solutions you can depend on</li>
+              <li>Long-term relationships built on client satisfaction</li>
+            </ul>
           </div>
         </div>
       </div>

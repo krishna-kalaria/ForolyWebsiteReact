@@ -4,7 +4,7 @@ import { sendForm } from '../../lib/sendForm'
 import PageBanner from '../../components/PageBanner'
 import Meta from '../../components/Meta'
 import FaqAccordion from '../../components/FaqAccordion'
-import { MailIcon } from '../../components/icons'
+import { MailIcon, ClockIcon, CheckIcon } from '../../components/icons'
 import { SUPPORT_EMAIL } from '../../data/inviteapp'
 
 const troubleshooting = [
@@ -78,24 +78,38 @@ function Support() {
       />
       <PageBanner title="InviteApp Support" />
       <section className="container page-content">
-        <h2 className="section-title">Contact us</h2>
+        <h2 className="section-title" data-anim="left">Contact us</h2>
         <div className="support-layout">
-          <div>
-            <p>
-              Email us at <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>. We reply within 3
-              business days.
-            </p>
-            <p>
-              Please include the phone number registered on your account and a short description of the
-              problem. You can attach screenshots if they help.
-            </p>
-            <p className="support-mail">
-              <MailIcon />
-              <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>
-            </p>
+          <div className="support-info" data-anim="left">
+            <div className="support-card">
+              <span className="support-icon"><MailIcon /></span>
+              <div>
+                <small>Email us</small>
+                <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>
+              </div>
+            </div>
+
+            <div className="support-card">
+              <span className="support-icon"><ClockIcon /></span>
+              <div>
+                <small>Response time</small>
+                <span className="support-text">We reply within 3 business days.</span>
+              </div>
+            </div>
+
+            <div className="support-card support-include">
+              <div>
+                <small>Please include</small>
+                <ul>
+                  <li><CheckIcon />The phone number registered on your account</li>
+                  <li><CheckIcon />A short description of the problem</li>
+                  <li><CheckIcon />Screenshots, if they help</li>
+                </ul>
+              </div>
+            </div>
           </div>
 
-          <form className="contact-form" onSubmit={onSubmit} noValidate>
+          <form className="contact-form support-form" data-anim="right" onSubmit={onSubmit} noValidate>
             <label htmlFor="support-name">Name*</label>
             <input id="support-name" name="name" type="text" className={errors.name ? 'invalid' : undefined} placeholder="Enter your name" value={values.name} onChange={onChange} />
             <label htmlFor="support-email">Email*</label>
@@ -117,15 +131,16 @@ function Support() {
           </form>
         </div>
 
-        <h2 className="section-title support-faq-title">Troubleshooting</h2>
+        <h2 className="section-title support-faq-title" data-anim="up">Troubleshooting</h2>
         <FaqAccordion items={troubleshooting} />
 
-        <p className="support-links">
-          <Link to="/inviteapp/privacy-policy">Privacy Policy</Link>
-          <Link to="/inviteapp/terms">Terms of Service</Link>
-          <Link to="/inviteapp/refund-policy">Refund Policy</Link>
-          <Link to="/inviteapp/delete-account">Delete Account</Link>
-        </p>
+        <h2 className="section-title support-faq-title" data-anim="up">More help</h2>
+        <div className="support-links" data-anim="up">
+          <Link to="/inviteapp/privacy-policy">Privacy Policy <span aria-hidden="true">&rarr;</span></Link>
+          <Link to="/inviteapp/terms">Terms of Service <span aria-hidden="true">&rarr;</span></Link>
+          <Link to="/inviteapp/refund-policy">Refund Policy <span aria-hidden="true">&rarr;</span></Link>
+          <Link to="/inviteapp/delete-account">Delete Account <span aria-hidden="true">&rarr;</span></Link>
+        </div>
       </section>
     </div>
   )

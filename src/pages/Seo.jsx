@@ -1,4 +1,5 @@
 import ServiceDetail from '../components/ServiceDetail'
+import { seo } from '../data/services'
 import image from '../assets/seo.webp'
 
 const paragraphs = [
@@ -9,7 +10,9 @@ const paragraphs = [
 ]
 
 function Seo() {
-  return <ServiceDetail title="SEO" image={image} imageAlt="SEO" paragraphs={paragraphs} />
+  return <ServiceDetail title="SEO" image={image} imageAlt="SEO" paragraphs={paragraphs}
+      {...seo}
+      href="/services/seo" />
 }
 
 export default Seo

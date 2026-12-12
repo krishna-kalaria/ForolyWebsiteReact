@@ -1,4 +1,5 @@
 import ServiceDetail from '../components/ServiceDetail'
+import { digitalMarketing } from '../data/services'
 import image from '../assets/digital-marketing.webp'
 
 const paragraphs = [
@@ -13,6 +14,8 @@ function DigitalMarketing() {
       image={image}
       imageAlt="Digital marketing"
       paragraphs={paragraphs}
+      {...digitalMarketing}
+      href="/services/digital-marketing"
       imageRight
     />
   )
