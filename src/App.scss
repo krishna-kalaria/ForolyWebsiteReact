@@ -30,7 +30,8 @@ a {
   min-height: 100vh;
   background: #000;
   color: #fff;
-  overflow: hidden;
+  // clip (not hidden) so position: sticky keeps working for the header
+  overflow-x: clip;
 }
 
 .site-header {

@@ -1,6 +1,6 @@
 import ServiceDetail from '../components/ServiceDetail'
 import { digitalMarketing } from '../data/services'
-import image from '../assets/digital-marketing.webp'
+import image from '../assets/digital-marketing.png'
 
 const paragraphs = [
   'With Digital Marketing trends soaring high continuously, Foroly Technologies made sure not to stay behind. Hence, we now provide services specific to digital marketing and update ourselves with the latest adaptive and efficient digital marketing trends to help businesses grow online and be among the top digital marketing agencies in India.',

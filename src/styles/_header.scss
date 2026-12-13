@@ -155,11 +155,33 @@
 
 // Layout (replaces Bootstrap navbar behaviour)
 .header {
-  position: relative;
-  z-index: 10;
+  position: sticky;
+  top: 0;
+  z-index: 100;
 
   .navbar {
     padding: 20px 0;
+    border-bottom: 1px solid transparent;
+    transition: padding 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  }
+
+  .navbar-brand {
+    transition: width 0.3s ease;
+  }
+
+  // compact look once the page has been scrolled
+  &.scrolled {
+    .navbar {
+      padding: 8px 0;
+      border-bottom-color: rgba($orange, 0.35);
+      box-shadow: 0 6px 20px rgba($black, 0.6);
+    }
+
+    @media (min-width: 992px) {
+      .navbar-brand {
+        width: 150px;
+      }
+    }
   }
 
   .navbar-inner {
@@ -263,6 +285,9 @@
 
       &.show {
         display: block;
+        // keep a long open menu scrollable inside the sticky header
+        max-height: calc(100vh - 80px);
+        overflow-y: auto;
       }
     }
 

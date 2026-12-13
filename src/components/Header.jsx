@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import logo from '../assets/new-logo.webp'
 
@@ -15,6 +15,15 @@ const products = [{ label: 'InviteApp', href: '/inviteapp' }]
 function Header() {
   const [open, setOpen] = useState(false)
   const [menu, setMenu] = useState(null)
+  const [scrolled, setScrolled] = useState(false)
+
+  // Switch to the compact sticky style after scrolling a little
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 80)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   const closeAll = () => {
     setOpen(false)
@@ -22,7 +31,7 @@ function Header() {
   }
 
   return (
-    <header className="header">
+    <header className={`header${scrolled ? ' scrolled' : ''}`}>
       <nav className="navbar" data-anim="down">
         <div className="container navbar-inner">
           <Link className="navbar-brand" to="/" onClick={closeAll}>

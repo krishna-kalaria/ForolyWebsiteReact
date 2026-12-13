@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import PageBanner from '../components/PageBanner'
+import Breadcrumb from '../components/Breadcrumb'
 import mission from '../assets/mission.png'
 import vision from '../assets/vision.png'
 
@@ -20,7 +20,7 @@ const values = [
 function About() {
   return (
     <div className="about-page">
-      <PageBanner title="About US" />
+      <Breadcrumb title="About Us" />
 
       <section className="container about-intro">
         <div className="about-intro-head" data-anim="left">

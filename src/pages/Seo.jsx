@@ -1,6 +1,6 @@
 import ServiceDetail from '../components/ServiceDetail'
 import { seo } from '../data/services'
-import image from '../assets/seo.webp'
+import image from '../assets/seo.png'
 
 const paragraphs = [
   "Search Engine Optimization (SEO) is the process of improving your website's visibility and popularity when users try to search for products or services related to your domain on search engines like Google, Bing, and others.",
@@ -10,9 +10,16 @@ const paragraphs = [
 ]
 
 function Seo() {
-  return <ServiceDetail title="SEO" image={image} imageAlt="SEO" paragraphs={paragraphs}
+  return (
+    <ServiceDetail
+      title="SEO"
+      image={image}
+      imageAlt="SEO"
+      paragraphs={paragraphs}
       {...seo}
-      href="/services/seo" />
+      href="/services/seo"
+    />
+  )
 }
 
 export default Seo

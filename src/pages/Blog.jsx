@@ -1,10 +1,10 @@
-import PageBanner from '../components/PageBanner'
+import Breadcrumb from '../components/Breadcrumb'
 import blogImage from '../assets/blog-1.png'
 
 function Blog() {
   return (
     <div className="blog-page">
-      <PageBanner title="Blog" />
+      <Breadcrumb title="Blog" />
       <section className="container page-content">
         <div className="section">
           <img data-anim="up" className="image" src={blogImage} alt="Why does your business need a website?" />

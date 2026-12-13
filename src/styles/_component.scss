@@ -94,35 +94,6 @@
   }
 }
 
-.page-banner {
-  background-image: url("../assets/contact-banner.webp");
-  height: 250px;
-}
-
-.service-page .page-banner {
-  background-image: url("../assets/services.webp");
-  height: 250px;
-}
-
-.about-page .page-banner {
-  background-image: url("../assets/about.webp");
-  height: 250px;
-}
-
-.about-page .description h3 {
-  color: #fc3;
-}
-
-.career-page .page-banner {
-  background-image: url("../assets/join-team-banner.webp");
-  height: 250px;
-}
-
-.blog-page .page-banner {
-  background-image: url("../assets/blog.webp");
-  height: 250px;
-}
-
 .page {
   padding: 40px 0;
   padding-top: 0;
@@ -141,38 +112,6 @@
 
     i {
       margin-right: 10px;
-    }
-  }
-
-  .social-media-wrap {
-    position: static;
-    transform: unset;
-
-    ul {
-      display: flex;
-      gap: 12px;
-
-      li {
-        margin-bottom: 0;
-        background-color: transparent;
-
-        &:hover {
-          background-color: transparent;
-        }
-
-        a {
-          background: none;
-          color: $white;
-        }
-
-        &:hover a {
-          color: $orange;
-        }
-
-        i {
-          color: $orange;
-        }
-      }
     }
   }
 
@@ -288,17 +227,6 @@
   font-style: italic;
 }
 
-.page-banner {
-  .banner-content h1 {
-    margin: 0;
-    font-size: 40px;
-
-    @media (max-width: 767px) {
-      font-size: 30px;
-    }
-  }
-}
-
 .page-content {
   padding-top: 60px;
   padding-bottom: 60px;
@@ -343,6 +271,7 @@
       max-width: 40%;
       height: auto;
       margin: 10px 40px 20px 15px;
+      border-radius: 14px;
 
       &.right {
         float: right;
@@ -1000,6 +929,82 @@
         background-color: $orange;
         -webkit-text-fill-color: $black;
       }
+    }
+  }
+}
+
+// ---------- Breadcrumb header (all pages except home) ----------
+.breadcrumb-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 220px;
+  padding: 50px 0;
+  border-bottom: 1px solid rgba($orange, 0.25);
+  background:
+    linear-gradient(90deg, rgba($black, 0.55), transparent 70%),
+    url("../assets/breadcrumb-bg.png") center / cover no-repeat;
+
+  @media (max-width: 767px) {
+    min-height: 170px;
+    padding: 36px 0;
+  }
+
+  .container {
+    width: 100%;
+  }
+
+  h1 {
+    margin: 0 0 14px;
+    font-size: 44px;
+    font-weight: 400;
+    letter-spacing: 1px;
+
+    @media (max-width: 767px) {
+      font-size: 30px;
+    }
+  }
+
+  .breadcrumb-trail {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 16px;
+    letter-spacing: 1px;
+
+    li {
+      display: flex;
+      align-items: center;
+
+      & + li::before {
+        content: "/";
+        margin: 0 10px;
+        color: rgba($white, 0.4);
+      }
+    }
+
+    a {
+      text-decoration: none;
+      -webkit-background-clip: border-box;
+      background-clip: border-box;
+      background-image: none;
+      -webkit-text-fill-color: rgba($white, 0.8);
+      transition: -webkit-text-fill-color 0.3s ease;
+
+      &:hover {
+        -webkit-text-fill-color: $orange;
+      }
+    }
+
+    span {
+      color: rgba($white, 0.8);
+    }
+
+    li[aria-current="page"] span {
+      color: $orange;
     }
   }
 }

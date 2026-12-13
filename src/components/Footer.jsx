@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { FaFacebookF, FaLinkedinIn, FaInstagram } from 'react-icons/fa'
+import { FaFacebookF, FaLinkedinIn, FaInstagram, FaSkype, FaTwitter } from 'react-icons/fa'
 import logo from '../assets/new-logo.webp'
 import heart from '../assets/heart.webp'
 import whatsapp from '../assets/WhatsApp.svg'
@@ -83,6 +83,12 @@ function Footer() {
               </li>
               <li>
                 <a href={socialLinks.instagram} target="_blank" rel="noreferrer" aria-label="Instagram"><FaInstagram /></a>
+              </li>
+              <li>
+                <a href={socialLinks.skype} aria-label="Skype"><FaSkype /></a>
+              </li>
+              <li>
+                <a href={socialLinks.twitter} target="_blank" rel="noreferrer" aria-label="Twitter"><FaTwitter /></a>
               </li>
             </ul>
           </div>

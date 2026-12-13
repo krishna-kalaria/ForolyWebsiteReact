@@ -1,6 +1,6 @@
 import ServiceDetail from '../components/ServiceDetail'
 import { webDesign } from '../data/services'
-import image from '../assets/ui-ux.webp'
+import image from '../assets/web-design.png'
 
 const paragraphs = [
   'Foroly Technologies is proficient in providing professional web designing and web development services. Our capable team consists of some very skilful web designers who are brilliant with specific skills essential to design and implement various web designing functionalities.',

@@ -1,4 +1,4 @@
-import PageBanner from './PageBanner'
+import Breadcrumb from './Breadcrumb'
 import Meta from './Meta'
 import { LAST_UPDATED } from '../data/inviteapp'
 
@@ -45,7 +45,7 @@ function LegalPage({ title, description, path, sections }) {
   return (
     <div className="legal-page">
       <Meta title={`${title} | InviteApp by Foroly Technologies`} description={description} path={path} />
-      <PageBanner title={title} />
+      <Breadcrumb title={title} parent={{ label: 'InviteApp', to: '/inviteapp' }} />
       <section className="container page-content">
         <p className="last-updated" data-anim="up">Last updated: {LAST_UPDATED}</p>
         {sections.map((section) => (

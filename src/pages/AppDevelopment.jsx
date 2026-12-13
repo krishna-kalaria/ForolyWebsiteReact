@@ -1,6 +1,6 @@
 import ServiceDetail from '../components/ServiceDetail'
 import { appDevelopment } from '../data/services'
-import image from '../assets/app.webp'
+import image from '../assets/app-development.png'
 
 const paragraphs = [
   'Foroly App is proof of our excellence in building and modifying mobile applications from scratch. Foroly Technologies can create any mobile or web application compatible across various digital devices like smartphones, tablets, laptops, iPads, and different operating systems.',

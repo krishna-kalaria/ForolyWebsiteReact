@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import PageBanner from '../../components/PageBanner'
+import Breadcrumb from '../../components/Breadcrumb'
 import Meta from '../../components/Meta'
 import { SUPPORT_EMAIL } from '../../data/inviteapp'
 
@@ -11,7 +11,7 @@ function DeleteAccount() {
         description="How to delete your InviteApp account and data, what is deleted and when, and what may be kept."
         path="/inviteapp/delete-account"
       />
-      <PageBanner title="Delete Account" />
+      <Breadcrumb title="Delete Account" parent={{ label: 'InviteApp', to: '/inviteapp' }} />
       <section className="container page-content">
         <div className="legal-section" data-anim="up">
           <h3>Delete your InviteApp account and data</h3>

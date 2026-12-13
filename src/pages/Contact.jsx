@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { FaFacebookF, FaLinkedinIn, FaInstagram } from 'react-icons/fa'
 import { socialLinks } from '../data/social'
 import { sendForm, CONTACT_FALLBACK_EMAIL } from '../lib/sendForm'
-import PageBanner from '../components/PageBanner'
+import Breadcrumb from '../components/Breadcrumb'
 import { MailIcon, GlobeIcon, PhoneIcon } from '../components/icons'
 
 const initialValues = { name: '', company: '', email: '', phone: '', message: '' }
@@ -56,7 +56,7 @@ function Contact() {
 
   return (
     <div className="contact-page">
-      <PageBanner title="Contact US" />
+      <Breadcrumb title="Contact Us" />
       <section className="container page-content">
         <h2 className="section-title" data-anim="left">Get in Touch</h2>
         <div className="contact-layout">

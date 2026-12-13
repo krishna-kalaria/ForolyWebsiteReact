@@ -1,4 +1,4 @@
-import PageBanner from './PageBanner'
+import Breadcrumb from './Breadcrumb'
 import Meta from './Meta'
 
 // Generic page for the website's own policy pages. `sections` is a list of
@@ -12,7 +12,7 @@ function PolicyPage({ title, description, path, sections }) {
         description={description || `${title} of Foroly Technologies.`}
         path={path}
       />
-      <PageBanner title={title} />
+      <Breadcrumb title={title} />
       <section className="container page-content">
         {sections.length === 0 && <p>Content coming soon.</p>}
         {sections.map((section, n) => (

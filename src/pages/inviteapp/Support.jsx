@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { sendForm } from '../../lib/sendForm'
-import PageBanner from '../../components/PageBanner'
+import Breadcrumb from '../../components/Breadcrumb'
 import Meta from '../../components/Meta'
 import FaqAccordion from '../../components/FaqAccordion'
 import { MailIcon, ClockIcon, CheckIcon } from '../../components/icons'
@@ -76,7 +76,7 @@ function Support() {
         description="Get help with InviteApp. Email our support team and find answers to common problems."
         path="/inviteapp/support"
       />
-      <PageBanner title="InviteApp Support" />
+      <Breadcrumb title="Support" parent={{ label: 'InviteApp', to: '/inviteapp' }} />
       <section className="container page-content">
         <h2 className="section-title" data-anim="left">Contact us</h2>
         <div className="support-layout">

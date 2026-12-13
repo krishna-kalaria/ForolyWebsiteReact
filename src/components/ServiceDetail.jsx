@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import PageBanner from './PageBanner'
+import Breadcrumb from './Breadcrumb'
 import { otherServices, process } from '../data/services'
 
 function ServiceDetail({
@@ -14,7 +14,7 @@ function ServiceDetail({
 }) {
   return (
     <div className="service-page">
-      <PageBanner title="Services" />
+      <Breadcrumb title={title} parent={{ label: 'Services' }} />
       <section className="container page-content">
         <h2 className="section-title" data-anim="left">{title}</h2>
         <div className="description service-description">
