@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom'
 import Breadcrumb from '../components/Breadcrumb'
-import mission from '../assets/mission.png'
-import vision from '../assets/vision.png'
+import { FaBullseye, FaEye } from 'react-icons/fa'
 
 const facts = [
   { value: 'June 2020', label: 'When we started' },
@@ -57,7 +56,7 @@ function About() {
 
       <section className="container about-mv">
         <div className="about-mv-block" data-anim="left">
-          <img src={mission} alt="" />
+          <FaBullseye aria-hidden="true" />
           <h3>Our Mission</h3>
           <p>
             To provide digital solutions that have user-friendly and attractive
@@ -66,7 +65,7 @@ function About() {
           </p>
         </div>
         <div className="about-mv-block" data-anim="right">
-          <img src={vision} alt="" />
+          <FaEye aria-hidden="true" />
           <h3>Our Vision</h3>
           <p>
             To understand our customers' requirements and provide secure IT

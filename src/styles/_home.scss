@@ -113,7 +113,7 @@
     box-shadow: none;
 
     &::after {
-      background-image: url("../assets/arrow.png");
+      background-image: url("../assets/arrow.webp");
       transform: rotate(180deg);
     }
 
@@ -228,10 +228,12 @@
       font-size: 20px;
       text-decoration: none;
 
-      img {
+      svg {
+        flex: none;
+        width: 28px;
+        height: 28px;
         margin: 0;
-        height: 32px;
-        width: auto;
+        color: $black;
       }
     }
   }
@@ -310,12 +312,14 @@
         font-weight: 400;
         letter-spacing: 1px;
 
-        img {
+        svg {
+          flex: none;
           box-sizing: content-box;
-          width: 24px;
-          height: 24px;
+          width: 22px;
+          height: 22px;
           margin-right: 14px;
-          padding: 10px;
+          padding: 12px;
+          color: $orange;
           border: 1px solid rgba($orange, 0.4);
           border-radius: 50%;
           background: rgba($orange, 0.08);
@@ -476,6 +480,135 @@
         border-color: $black;
         background: $black;
         color: $orange;
+      }
+    }
+  }
+}
+
+// ---------- Home page project slider ----------
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.project-slider {
+  padding: 30px 0 10px;
+
+  @media (max-width: 767px) {
+    padding-top: 16px;
+  }
+
+  .slider-frame {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba($orange, 0.25);
+    border-radius: 14px;
+    background: $black;
+  }
+
+  .slider-track {
+    display: flex;
+    transition: transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  .slide {
+    flex: 0 0 100%;
+    display: block;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    background-image: none;
+
+    img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+  }
+
+  .slider-arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    padding: 0 0 4px;
+    border: 1px solid rgba($white, 0.3);
+    border-radius: 50%;
+    background: rgba($black, 0.55);
+    color: $white;
+    font-size: 30px;
+    line-height: 1;
+    cursor: pointer;
+    transform: translateY(-50%);
+    transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+
+    &:hover {
+      border-color: $orange;
+      background: $orange;
+      color: $black;
+    }
+
+    &.prev {
+      left: 16px;
+    }
+
+    &.next {
+      right: 16px;
+    }
+
+    @media (max-width: 767px) {
+      width: 36px;
+      height: 36px;
+      font-size: 24px;
+
+      &.prev {
+        left: 8px;
+      }
+
+      &.next {
+        right: 8px;
+      }
+    }
+  }
+
+  .slider-dots {
+    position: absolute;
+    left: 50%;
+    bottom: 14px;
+    z-index: 2;
+    display: flex;
+    gap: 8px;
+    transform: translateX(-50%);
+
+    button {
+      width: 10px;
+      height: 10px;
+      padding: 0;
+      border: 1px solid rgba($white, 0.7);
+      border-radius: 10px;
+      background: rgba($black, 0.4);
+      cursor: pointer;
+      transition: width 0.3s ease, background 0.3s ease, border-color 0.3s ease;
+
+      &.active {
+        width: 28px;
+        border-color: $orange;
+        background: $orange;
       }
     }
   }

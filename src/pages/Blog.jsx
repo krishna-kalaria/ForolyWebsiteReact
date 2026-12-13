@@ -1,5 +1,5 @@
 import Breadcrumb from '../components/Breadcrumb'
-import blogImage from '../assets/blog-1.png'
+import blogImage from '../assets/blog-1.webp'
 
 function Blog() {
   return (

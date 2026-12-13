@@ -24,25 +24,20 @@
 }
 
 .inviteapp-page {
-  .inviteapp-hero {
-    min-height: 500px;
-    height: auto;
-    padding: 60px 0;
+  .inviteapp-banner {
+    padding-top: 30px;
 
-    .banner-content {
-      h1 {
-        margin-bottom: 16px;
-      }
+    @media (max-width: 767px) {
+      padding-top: 16px;
+    }
 
-      p {
-        margin: 0 auto 10px;
-        max-width: 720px;
-      }
-
-      .hero-sub {
-        margin: 0 auto;
-        font-size: 18px;
-      }
+    img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border: 1px solid rgba($orange, 0.25);
+      border-radius: 14px;
     }
   }
 
@@ -233,9 +228,11 @@
         font-size: 20px;
         text-decoration: none;
 
-        img {
-          height: 32px;
-          width: auto;
+        svg {
+          flex: none;
+          width: 28px;
+          height: 28px;
+          color: $black;
         }
       }
     }

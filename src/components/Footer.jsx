@@ -4,6 +4,7 @@ import logo from '../assets/new-logo.webp'
 import heart from '../assets/heart.webp'
 import whatsapp from '../assets/WhatsApp.svg'
 import { socialLinks } from '../data/social'
+import { projects } from '../data/projects'
 import { MailIcon, GlobeIcon, PhoneIcon } from './icons'
 
 const quickLinks = [
@@ -30,16 +31,6 @@ const inviteAppLinks = [
   { label: 'Refund Policy', href: '/inviteapp/refund-policy' },
   { label: 'Support', href: '/inviteapp/support' },
   { label: 'Delete Account', href: '/inviteapp/delete-account' },
-]
-
-const projects = [
-  { label: 'Nidhi Engineering', href: 'https://nidhiengineerings.com/' },
-  { label: 'Kashyap Technologies', href: 'https://kashyaptechnology.com/' },
-  { label: 'Jayraj Grinding', href: 'http://jayrajgrinding.com/' },
-  { label: 'JayYogeshwar Grinding', href: 'https://jayyogeshwargrinding.com/' },
-  { label: 'Kashyap Bio', href: 'https://kashyapbio.com/' },
-  { label: 'Usha Taxation', href: 'https://www.ushataxation.com/' },
-  { label: 'Ujas Engineering', href: 'https://uiepvtltd.com/' },
 ]
 
 const currentYear = new Date().getFullYear()

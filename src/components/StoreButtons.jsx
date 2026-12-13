@@ -1,20 +1,19 @@
-import ios from '../assets/ios.png'
-import android from '../assets/android.png'
+import { FaApple, FaGooglePlay } from 'react-icons/fa'
 import { storeLinks } from '../data/inviteapp'
 
 const stores = [
-  { key: 'ios', label: 'App Store', icon: ios, alt: 'iOS' },
-  { key: 'android', label: 'Google Play', icon: android, alt: 'Android' },
+  { key: 'ios', label: 'App Store', Icon: FaApple },
+  { key: 'android', label: 'Google Play', Icon: FaGooglePlay },
 ]
 
 function StoreButtons() {
   return (
     <div className="download-link">
-      {stores.map(({ key, label, icon, alt }) => {
+      {stores.map(({ key, label, Icon }) => {
         const href = storeLinks[key]
         const content = (
           <>
-            <img src={icon} alt={alt} />
+            <Icon aria-hidden="true" />
             <span>
               {label}
               {!href && <small>Coming soon</small>}

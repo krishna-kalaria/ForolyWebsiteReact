@@ -50,50 +50,6 @@
   z-index: 9;
 }
 
-.banner {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  background-image: url("../assets/banner.webp");
-  height: 500px;
-  background-size: cover;
-  background-position: top center;
-  background-attachment: fixed;
-  background-repeat: no-repeat;
-
-  &::before {
-    content: "";
-    position: absolute;
-    height: 100%;
-    top: 0;
-    left: 0;
-    width: 100%;
-    background-color: rgba(0, 0, 0, 0.8);
-  }
-
-  .banner-content {
-    position: relative;
-    z-index: 1;
-
-    h1 {
-      margin: 0 0 20px;
-      font-size: 56px;
-      font-weight: 400;
-
-      @media (max-width: 767px) {
-        font-size: 36px;
-      }
-    }
-
-    p {
-      margin: 0;
-      font-size: 22px;
-    }
-  }
-}
-
 .page {
   padding: 40px 0;
   padding-top: 0;
@@ -626,10 +582,12 @@
       padding: 30px 24px;
     }
 
-    img {
-      width: 44px;
-      height: 44px;
+    svg {
+      display: block;
+      width: 40px;
+      height: 40px;
       margin-bottom: 18px;
+      color: $orange;
     }
 
     h3 {
@@ -654,8 +612,8 @@
         color: $black;
       }
 
-      img {
-        filter: brightness(0);
+      svg {
+        color: $black;
       }
 
       @media (max-width: 767px) {
@@ -943,7 +901,7 @@
   border-bottom: 1px solid rgba($orange, 0.25);
   background:
     linear-gradient(90deg, rgba($black, 0.55), transparent 70%),
-    url("../assets/breadcrumb-bg.png") center / cover no-repeat;
+    url("../assets/breadcrumb-bg.webp") center / cover no-repeat;
 
   @media (max-width: 767px) {
     min-height: 170px;

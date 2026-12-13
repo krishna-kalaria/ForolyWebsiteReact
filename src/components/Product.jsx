@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import promo from '../assets/inviteapp-promo.png'
+import promo from '../assets/inviteapp-promo.webp'
 import StoreButtons from './StoreButtons'
 
 function Product() {

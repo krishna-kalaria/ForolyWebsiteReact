@@ -1,5 +1,4 @@
-import mission from '../assets/mission.png'
-import vision from '../assets/vision.png'
+import { FaBullseye, FaEye } from 'react-icons/fa'
 
 function AboutUs() {
   return (
@@ -9,7 +8,7 @@ function AboutUs() {
         <div className="about-us-wrapper">
           <div className="about mission-wrap" data-anim="left">
             <h3>
-              <img src={mission} alt="" />
+              <FaBullseye aria-hidden="true" />
               Mission
             </h3>
             <p>
@@ -29,7 +28,7 @@ function AboutUs() {
           </div>
           <div className="about" data-anim="right">
             <h3>
-              <img src={vision} alt="" />
+              <FaEye aria-hidden="true" />
               Vision
             </h3>
             <p>

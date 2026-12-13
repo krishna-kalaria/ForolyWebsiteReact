@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import Meta from '../../components/Meta'
+import banner from '../../assets/inviteapp-banner.webp'
 import StoreButtons from '../../components/StoreButtons'
 import FaqAccordion from '../../components/FaqAccordion'
 import { steps, features, languages, faqs, SUPPORT_EMAIL } from '../../data/inviteapp'
@@ -22,12 +23,15 @@ function InviteApp() {
         path="/inviteapp"
       />
 
-      <section className="banner inviteapp-hero">
-        <div className="banner-content container">
-          <h1 data-anim="up">InviteApp</h1>
-          <p data-anim="up" data-delay="150">Personalised wedding and event invitation PDFs for every guest, in minutes.</p>
-          <p className="hero-sub" data-anim="up" data-delay="300">Available for iPhone and Android.</p>
-        </div>
+      <section className="container inviteapp-banner">
+        <h1 className="visually-hidden">
+          InviteApp: personalised wedding and event invitation PDFs for every guest. Available for iPhone and Android.
+        </h1>
+        <img
+          src={banner}
+          alt="InviteApp: create personalised wedding invitations at scale. Add a guest list, customise the invitation and generate a PDF for each guest."
+          data-anim="up"
+        />
       </section>
 
       <section className="container inviteapp-section">

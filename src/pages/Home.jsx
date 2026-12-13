@@ -1,4 +1,4 @@
-import Banner from '../components/Banner'
+import ProjectSlider from '../components/ProjectSlider'
 import Intro from '../components/Intro'
 import Product from '../components/Product'
 import AboutUs from '../components/AboutUs'
@@ -7,7 +7,7 @@ import Services from '../components/Services'
 function Home() {
   return (
     <>
-      <Banner />
+      <ProjectSlider />
       <Intro />
       <Product />
       <AboutUs />

@@ -1,6 +1,6 @@
 import ServiceDetail from '../components/ServiceDetail'
 import { seo } from '../data/services'
-import image from '../assets/seo.png'
+import image from '../assets/seo.webp'
 
 const paragraphs = [
   "Search Engine Optimization (SEO) is the process of improving your website's visibility and popularity when users try to search for products or services related to your domain on search engines like Google, Bing, and others.",
