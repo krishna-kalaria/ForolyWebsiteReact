@@ -1,16 +1,21 @@
 import { Link } from 'react-router-dom'
 import Meta from '../../components/Meta'
 import banner from '../../assets/inviteapp-banner.webp'
+import addName from '../../assets/add-name.webp'
+import guestList from '../../assets/guest-list.webp'
+import preview from '../../assets/preview.webp'
 import StoreButtons from '../../components/StoreButtons'
 import FaqAccordion from '../../components/FaqAccordion'
 import { steps, features, languages, faqs, SUPPORT_EMAIL } from '../../data/inviteapp'
 
-function PhonePlaceholder({ label, delay = 0 }) {
+function PhoneShot({ src, label, alt, delay = 0 }) {
   return (
-    <div className="phone-placeholder" data-anim="up" data-delay={delay}>
-      <span>{label}</span>
-      <small>Screenshot coming soon</small>
-    </div>
+    <figure className="phone-shot" data-anim="up" data-delay={delay}>
+      <div className="phone-frame">
+        <img src={src} alt={alt} loading="lazy" width="720" height="1600" />
+      </div>
+      <figcaption>{label}</figcaption>
+    </figure>
   )
 }
 
@@ -52,9 +57,23 @@ function InviteApp() {
       <section className="container inviteapp-section">
         <h2 className="section-title" data-anim="up">See it in action</h2>
         <div className="phone-row">
-          <PhonePlaceholder label="Place the name" />
-          <PhonePlaceholder label="Add your guest list" delay={150} />
-          <PhonePlaceholder label="Preview and generate" delay={300} />
+          <PhoneShot
+            src={addName}
+            label="Place the name"
+            alt="InviteApp screen showing a sample name on the invitation that you can drag into position"
+          />
+          <PhoneShot
+            src={guestList}
+            label="Add your guest list"
+            alt="InviteApp guest list screen with the invite option chosen for each guest"
+            delay={150}
+          />
+          <PhoneShot
+            src={preview}
+            label="Preview and generate"
+            alt="InviteApp preview screen with controls for text size, weight and colour"
+            delay={300}
+          />
         </div>
       </section>
 

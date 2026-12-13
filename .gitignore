@@ -26,6 +26,3 @@ dist-ssr
 # Local environment (form access key)
 .env
 .env.local
-
-# Original PNG banners (the site uses the .webp versions)
-src/assets/*-banner.png
