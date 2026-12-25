@@ -1,6 +1,6 @@
 export const SITE_URL = 'https://forolytechnologies.com'
 export const SUPPORT_EMAIL = 'support@forolytechnologies.com'
-export const LAST_UPDATED = 'October 7, 2026'
+export const LAST_UPDATED = 'December 22, 2026'
 
 // Store URLs. If a value is set to null, its button shows "Coming soon".
 export const storeLinks = {

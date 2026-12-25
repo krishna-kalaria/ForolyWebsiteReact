@@ -17,7 +17,7 @@ export const refundSections = [
   {
     title: '2. Payments Are Processed by Apple or Google',
     blocks: [
-      `All InviteApp subscriptions are purchased and billed through the Apple App Store or Google Play, using the payment method on file with your Apple ID or Google account. Foroly Technologies does not process payments or hold your card/payment details, and cannot directly issue a refund to you.`,
+      `All InviteApp plans are purchased and billed through the Apple App Store or Google Play, using the payment method on file with your Apple ID or Google account. Foroly Technologies does not process payments or hold your card/payment details, and cannot directly issue a refund to you.`,
     ],
   },
   {

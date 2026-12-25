@@ -69,6 +69,7 @@ export const termsSections = [
       [
         `Upload content that is illegal, offensive, or violates third-party rights`,
         `Use guest names without the knowledge or consent of those individuals`,
+        `Use saved guest names for anything other than inviting people to your own events, including spam or marketing`,
         `Attempt to reverse-engineer, decompile, or tamper with the App`,
         `Use the App for spam, mass marketing, or unsolicited communications`,
         `Circumvent subscription limits or payment systems`,
@@ -85,9 +86,10 @@ export const termsSections = [
       [
         `You have the right to use and share the PDF templates you upload`,
         `You have obtained necessary consent from guests whose names you upload`,
+        `You have your guests' permission to keep their names in your saved guest lists, and you are solely responsible for the details you save`,
         `Your content does not infringe any third-party intellectual property rights`,
       ],
-      `Guest names are processed on your device to create the PDFs and are saved with your generation history, as described in our Privacy Policy. A copy of each generated ZIP file is kept in your private storage for 30 days so you can download it again. Your PDF template is used only to generate your invitations.`,
+      `Guest names are processed on your device to create the PDFs and are saved with your generation history, as described in our Privacy Policy. If you choose to save a guest list, its names are stored in your private account until you delete them or delete your account. A copy of each generated ZIP file is kept in your private storage for 30 days so you can download it again. Your PDF template is used only to generate your invitations.`,
     ],
   },
   {
@@ -115,7 +117,8 @@ export const termsSections = [
     title: '10. Limitation of Liability',
     blocks: [
       `To the fullest extent permitted by Indian law, Foroly Technologies shall not be liable for any indirect, incidental, special, or consequential damages arising from your use of the App.`,
-      `Our total liability to you for any claim shall not exceed the amount you paid for your current subscription plan.`,
+      `Our total liability to you for any claim shall not exceed the amount you paid for the plan that the claim relates to.`,
+      `Nothing in these Terms limits any right or liability that cannot be limited under applicable law.`,
     ],
   },
   {
@@ -135,7 +138,7 @@ export const termsSections = [
   {
     title: '13. Changes to Terms',
     blocks: [
-      `We may update these Terms from time to time. We will notify you of significant changes by updating the "Last updated" date above and displaying a notice within the App on your next login.`,
+      `We may update these Terms from time to time. We will notify you of significant changes by updating the "Last updated" date above.`,
       `Continued use of the App after changes constitutes acceptance of the updated Terms.`,
     ],
   },
